@@ -19,11 +19,24 @@ export default async function ArticlePage({
       <Link href="/" className="font-mono text-xs text-neutral-500 hover:text-violet-400">
         ← tüm yazılar
       </Link>
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">{article.title}</h1>
-      <p className="mt-2 font-mono text-xs text-neutral-500">
-        {article.author} · article #{article.id} · insanlara bedava, botlara 0.001 MON
+      <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+        {article.title}
+      </h1>
+      <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+        <span className="rounded-full border border-neutral-700 px-2.5 py-0.5 text-neutral-300">
+          {article.author}
+        </span>
+        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
+          insana bedava
+        </span>
+        <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-violet-300">
+          bota 0.0001 MON · article #{article.id}
+        </span>
+      </div>
+      <p className="mt-7 border-l-2 border-violet-500/60 pl-4 text-lg italic leading-relaxed text-neutral-300">
+        {article.excerpt}
       </p>
-      <div className="prose prose-invert mt-8 space-y-4 text-neutral-300">
+      <div className="mt-8 space-y-6 text-[17px] leading-8 text-neutral-200">
         {article.body.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
