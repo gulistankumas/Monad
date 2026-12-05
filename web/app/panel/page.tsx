@@ -25,6 +25,13 @@ const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 export default function Panel() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => {
+    try {
+      setOrigin(window.location.origin);
+    } catch {}
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -92,6 +99,26 @@ export default function Panel() {
           </div>
         ))}
       </div>
+
+      {origin && (
+        <div className="mt-6 flex items-center gap-4 rounded-lg border border-violet-500/30 bg-violet-500/5 p-4">
+          {/* QR içeriği yalnızca bu sitenin URL'si */}
+          <img
+            src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(origin + "/salon")}`}
+            alt="Salon demo QR"
+            width={120}
+            height={120}
+            className="rounded bg-white p-1"
+          />
+          <div>
+            <p className="font-semibold text-violet-300">📱 Sen de bot ol!</p>
+            <p className="mt-1 text-sm text-neutral-400">
+              QR'ı okut, tek tuşla kendi botunu çalıştır — ödemen bu panele düşsün.
+            </p>
+            <p className="mt-1 font-mono text-[10px] text-neutral-500">{origin}/salon</p>
+          </div>
+        </div>
+      )}
 
       <section className="mt-10">
         <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-400">

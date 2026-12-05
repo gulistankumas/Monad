@@ -27,7 +27,9 @@ export async function GET(
   }
 
   const ua = req.headers.get("user-agent") ?? "";
-  const isBot = AI_BOT_UA.test(ua);
+  // Browsers can't spoof User-Agent via fetch; the salon demo marks itself
+  // as a bot with an explicit header instead.
+  const isBot = AI_BOT_UA.test(ua) || req.headers.get("x-salon-bot") === "1";
 
   // Humans (and anything we don't recognize as an AI crawler) read free.
   if (!isBot) return serve(article);
