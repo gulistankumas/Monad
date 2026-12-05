@@ -76,6 +76,15 @@ export default function Salon() {
       log(f.funded ? "   fonlandı ✓" : `   ${f.reason ?? f.error ?? "fonlama yok"}`);
       if (f.funded) await new Promise((r) => setTimeout(r, 1200));
 
+      // Boş cüzdanla ödemeye kalkma — net mesaj ver ve dur.
+      const bal = await pub.getBalance({ address: account.address });
+      if (bal < BigInt("1000000000000000")) {
+        log("❌ cüzdanda gas için yeterli MON yok (fonlama kapalı olabilir).", "err");
+        log("   organizatör: Vercel'e FUNDER_PRIVATE_KEY ekleyip redeploy edin.");
+        return;
+      }
+      log(`   bakiye: ${formatEther(bal)} MON`);
+
       // 2 — pick an article and hit the gate
       const art = ARTICLES[Math.floor(Math.random() * ARTICLES.length)];
       const headers: Record<string, string> = {
