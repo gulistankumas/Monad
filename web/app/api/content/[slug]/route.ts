@@ -67,7 +67,7 @@ export async function GET(
   }
 
   // No valid license -> HTTP 402 with an on-chain quote.
-  const priceRead = BigInt("1000000000000000"); // 0.001 MON (catalog is also on-chain)
+  const priceRead = BigInt("100000000000000"); // 0.0001 MON (catalog is also on-chain)
   return NextResponse.json(
     {
       error: "Payment Required",

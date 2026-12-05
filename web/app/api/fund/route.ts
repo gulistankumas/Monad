@@ -3,8 +3,8 @@ import { createWalletClient, http, parseEther, isAddress } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { publicClient, monadTestnet, RPC_URL } from "@/lib/chain";
 
-const FUND_AMOUNT = parseEther("0.03"); // covers ~2 pay() calls incl. gas
-const ALREADY_FUNDED = parseEther("0.02"); // stateless guard: skip rich wallets
+const FUND_AMOUNT = parseEther("0.025"); // 1 pay() incl. gas (~0.0202) + buffer
+const ALREADY_FUNDED = parseEther("0.018"); // stateless guard: skip rich wallets
 
 /**
  * Salon demo faucet: tops up a throwaway audience wallet with a tiny

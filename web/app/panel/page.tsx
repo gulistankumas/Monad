@@ -18,7 +18,7 @@ type Payment = {
 };
 
 const MON = (wei: string | bigint) =>
-  (Number(BigInt(wei)) / 1e18).toFixed(4).replace(/\.?0+$/, "") || "0";
+  (Number(BigInt(wei)) / 1e18).toFixed(5).replace(/\.?0+$/, "") || "0";
 
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
