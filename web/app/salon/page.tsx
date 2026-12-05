@@ -85,8 +85,15 @@ export default function Salon() {
       }
       log(`   bakiye: ${formatEther(bal)} MON`);
 
-      // 2 — pick an article and hit the gate
-      const art = ARTICLES[Math.floor(Math.random() * ARTICLES.length)];
+      // 2 — pick an article (sticky per wallet: repeat runs prove the
+      // durable license instead of buying a new one each time)
+      let artIdx = Math.floor(Math.random() * ARTICLES.length);
+      try {
+        const saved = localStorage.getItem("salon-article");
+        if (saved !== null) artIdx = Number(saved);
+        else localStorage.setItem("salon-article", String(artIdx));
+      } catch {}
+      const art = ARTICLES[artIdx] ?? ARTICLES[0];
       const headers: Record<string, string> = {
         "X-Salon-Bot": "1",
         "X-Bot-Address": account.address,
