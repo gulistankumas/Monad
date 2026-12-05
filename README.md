@@ -10,7 +10,9 @@ AI botları web içeriğini bedavaya tarıyor; yayıncıların elindeki tek ara�
 
 | | |
 |---|---|
-| **Demo site + panel** | _(Vercel linki deploy sonrası eklenecek)_ |
+| **Demo site** | https://monad-eta.vercel.app |
+| **Canlı panel** | https://monad-eta.vercel.app/panel |
+| **Salon demo** | https://monad-eta.vercel.app/salon — QR okut, 60 saniyeliğine AI botu ol |
 | **Kontrat** | [`0x0e1ead8D000dc8Ba7179596A6005cb49908EE794`](https://testnet.monadvision.com/address/0x0e1ead8D000dc8Ba7179596A6005cb49908EE794) — Monad Testnet (chain 10143) |
 | **Doğrulama** | [MonadVision](https://testnet.monadvision.com/address/0x0e1ead8D000dc8Ba7179596A6005cb49908EE794) ✓ · [Monadscan](https://testnet.monadscan.com/address/0x0e1ead8D000dc8Ba7179596A6005cb49908EE794) ✓ (devnads Agents API ile) |
 
@@ -27,7 +29,7 @@ AI botları web içeriğini bedavaya tarıyor; yayıncıların elindeki tek ara�
    │  ◀─ 200 + içerik
 ```
 
-- **İki lisans türü:** `READ` (okuma/özet, 0.001 MON) ve `TRAIN` (model eğitimi, 10×). TRAIN, READ'i kapsar.
+- **İki lisans türü:** `READ` (okuma/özet, 0.0001 MON) ve `TRAIN` (model eğitimi, 10×). TRAIN, READ'i kapsar.
 - **Bir kez öde, hep oku:** lisans tek görüntüleme değil, kalıcı bir hak. Bot aynı içeriğe dönünce ödeme istenmez.
 - **İçerik sürümüne bağlı kanıt:** lisans kaydına, ödeme anındaki `contentHash` yazılır — "bu bot, içeriğin tam bu sürümünü bu tarihte lisansladı".
 - **Tamamen stateless gişe:** sunucu hiçbir ödeme kaydı tutmaz; tek doğruluk kaynağı zincirdeki `hasLicense`.
